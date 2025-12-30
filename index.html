@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Three-Step AI Problem Solving</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script type="module" src="index.tsx"></script>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="app-container">
+    <header>
+      <h1>Three-Step AI Problem Solving</h1>
+      <p>A structured approach to tackling complex challenges with AI assistance.</p>
+    </header>
+
+    <main>
+      <!-- Initial Problem Input -->
+      <section class="panel" id="problem-panel">
+        <label for="problem-input"><strong>Step 0:</strong> Describe your problem</label>
+        <textarea id="problem-input" rows="4" placeholder="e.g., 'My house plants keep dying.' or 'Website user engagement is down 20%.'"></textarea>
+        <button id="start-btn" class="primary-btn">Begin Analysis</button>
+      </section>
+
+      <!-- Step 1: Broad Search -->
+      <section class="panel hidden" id="step1-panel">
+        <h2>Step 1: Broad Problem Space Search</h2>
+        <p>Identify first principles, components, and potential issues. Don't try to solve them yet.</p>
+        <div class="list-container" id="s1-list-container">
+          <ul id="s1-list"></ul>
+        </div>
+        <div class="input-group">
+          <input type="text" id="s1-input" placeholder="Add an item manually...">
+          <button id="s1-add-btn">Add</button>
+        </div>
+        <div class="button-group">
+          <button id="s1-ai-btn" class="ai-btn">Auto-fill with AI</button>
+          <button id="s1-next-btn" class="primary-btn" disabled>Go to Step 2</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Scoring & Questioning -->
+      <section class="panel hidden" id="step2-panel">
+        <h2>Step 2: Confidence Scoring & Question Framing</h2>
+        <p>Rate the likelihood of each item and frame a question to guide the investigation.</p>
+        <div class="list-container" id="s2-list-container">
+          <ul id="s2-list"></ul>
+        </div>
+        <div class="button-group">
+            <button id="s2-ai-btn" class="ai-btn">Auto-frame questions with AI</button>
+            <button id="s2-next-btn" class="primary-btn">Go to Step 3</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Solution -->
+      <section class="panel hidden" id="step3-panel">
+        <h2>Step 3: Deep Thinking & Problem Solving</h2>
+        <p>The AI will now synthesize the information to provide a solution.</p>
+        <div id="solution-output" class="output-box" aria-live="polite"></div>
+        <div class="button-group">
+          <button id="start-over-btn" class="secondary-btn">Start Over</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="loader" class="hidden">
+      <div class="spinner"></div>
+      <p>AI is thinking...</p>
+    </div>
+  </div>
+</body>
+</html>
